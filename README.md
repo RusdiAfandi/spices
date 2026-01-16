@@ -1,59 +1,113 @@
-# Klasifikasi Rempah Indonesia (EfficientNet-B0)
+# Klasifikasi Rempah Indonesia 🌿
 
-Aplikasi web berbasis Flask untuk mengklasifikasikan jenis rempah-rempah Indonesia menggunakan model Deep Learning EfficientNet-B0.
+Aplikasi web untuk mengidentifikasi rempah-rempah Indonesia menggunakan AI (Deep Learning EfficientNet-B0).
 
-## Persyaratan Sistem
-- Python 3.8 atau lebih baru
-- CUDA (Opsional, jika ingin menggunakan GPU untuk inferensi lebih cepat)
+## 🚀 Deploy ke Vercel
 
-## Struktur Folder
+### Prasyarat
+- Akun [Vercel](https://vercel.com/)
+- [Git](https://git-scm.com/) terinstal
+
+### Langkah-langkah Deploy
+
+#### Opsi 1: Deploy via Vercel Dashboard (Recommended)
+
+1. **Push ke GitHub/GitLab/Bitbucket**
+   ```bash
+   git add .
+   git commit -m "Setup for Vercel deployment"
+   git push origin main
+   ```
+
+2. **Import di Vercel**
+   - Buka [vercel.com/new](https://vercel.com/new)
+   - Klik "Import Project"
+   - Pilih repository Anda
+   - Klik "Deploy"
+   - Tunggu hingga deployment selesai ✅
+
+#### Opsi 2: Deploy via Vercel CLI
+
+1. **Install Vercel CLI**
+   ```bash
+   npm i -g vercel
+   ```
+
+2. **Login ke Vercel**
+   ```bash
+   vercel login
+   ```
+
+3. **Deploy**
+   ```bash
+   cd "e:\TA rafi\spices"
+   vercel
+   ```
+   
+   Ikuti instruksi yang muncul, lalu tunggu deployment selesai.
+
+4. **Deploy ke Production**
+   ```bash
+   vercel --prod
+   ```
+
+## 📁 Struktur Proyek untuk Vercel
+
 ```
-spices_app/
-├── app.py              # File utama aplikasi Flask (Backend)
-├── requirements.txt    # Daftar library yang dibutuhkan
-├── static/             # File statis (CSS, JS, Gambar)
-│   ├── images/         # Gambar background
-│   ├── style.css       # Desain tampilan (Glassmorphism)
-│   └── script.js       # Logika frontend
-└── templates/
-    └── index.html      # Tampilan antarmuka pengguna
+spices/
+├── api/
+│   ├── predict.py          # Serverless function untuk prediksi
+│   └── requirements.txt    # Dependencies untuk API
+├── models/
+│   └── efficientnet_b0_spices.onnx  # Model ONNX
+├── public/
+│   ├── index.html          # Frontend HTML
+│   ├── style.css           # Styling
+│   ├── script.js           # JavaScript
+│   ├── spices-data.js      # Data deskripsi rempah
+│   └── images/
+│       └── background.png  # Background image
+├── vercel.json             # Konfigurasi Vercel
+└── .vercelignore           # File yang diabaikan saat deploy
 ```
 
-## Cara Menjalankan Aplikasi
+## ⚠️ Catatan Penting
 
-### 1. Instalasi Library
-Pastikan Anda berada di direktori aplikasi atau arahkan terminal ke folder `spices_app`. Install semua dependensi yang diperlukan dengan perintah:
+1. **Ukuran Model**: Model ONNX (~16MB) termasuk dalam deployment. Pastikan tidak melebihi batas Vercel (50MB total).
+
+2. **Cold Start**: Serverless function mungkin mengalami cold start saat pertama kali diakses setelah periode inaktif.
+
+3. **Timeout**: Vercel Hobby plan memiliki batas timeout 10 detik. Jika prediksi memakan waktu lebih lama, pertimbangkan upgrade ke Pro plan.
+
+## 🔧 Development Lokal (Flask)
+
+Untuk development lokal, Anda masih bisa menggunakan Flask:
 
 ```bash
+# Install dependencies
 pip install -r requirements.txt
+
+# Jalankan server
+python app_onnx.py
 ```
 
-### 2. Konfigurasi Model
-Aplikasi ini membutuhkan file model `efficientnet_b0_spices_best.pth`.
-Saat ini, aplikasi dikonfigurasi untuk mencari model di path absolut:
-`e:\penelitian\rafi\efficientnet_b0_spices_best.pth`
+Buka http://localhost:5000 di browser.
 
-> **Catatan:** Jika Anda memindahkan file model, pastikan untuk mengubah variabel `MODEL_PATH` di dalam file `app.py` agar sesuai dengan lokasi baru.
+## 📦 Dependencies
 
-### 3. Menjalankan Server
-Jalankan aplikasi dengan perintah berikut di terminal:
+- **onnxruntime** - Inference engine untuk model ONNX
+- **pillow** - Pemrosesan gambar
+- **numpy** - Operasi array
 
-```bash
-python app.py
-```
+## 🎯 Fitur
 
-Jika Anda berada di luar folder `spices_app`, mungkin perlu menggunakan path lengkap:
-```bash
-python e:\penelitian\rafi\spices_app\app.py
-```
+- ✅ Klasifikasi 31 jenis rempah Indonesia
+- ✅ Drag & drop upload gambar
+- ✅ Tampilan modern dengan glassmorphism
+- ✅ Deskripsi lengkap untuk setiap rempah
+- ✅ Responsive design
+- ✅ Serverless deployment
 
-### 4. Akses Aplikasi
-Tunggu hingga muncul pesan seperti `Running on http://127.0.0.1:5000`.
-Buka browser (Chrome, Edge, atau Firefox) dan kunjungi alamat:
+## 📝 Lisensi
 
-[http://127.0.0.1:5000](http://127.0.0.1:5000)
-
-## Fitur
-*   **Deteksi 31 Kelas Rempah**: Mendukung klasifikasi berbagai rempah seperti Adas, Jahe, Kunyit, dll.
-*   **Antarmuka Modern**: Desain transparan (Glassmorphism) dengan background kustom.
-*   **Navigasi**: Menu Beranda, Tentang, dan Contact (terintegrasi ke WhatsApp).
+© 2025 Klasifikasi Rempah Indonesia

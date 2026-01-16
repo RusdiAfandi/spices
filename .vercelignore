@@ -1,0 +1,16 @@
+# Ignore Flask files (not needed for Vercel)
+app_onnx.py
+passenger_wsgi.py
+templates/
+static/
+
+# Ignore old requirements (use api/requirements.txt instead)
+requirements.txt
+
+# Other ignores
+.git
+.gitignore
+README.md
+images/
+__pycache__/
+*.pyc
